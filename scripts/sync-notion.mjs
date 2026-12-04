@@ -7,7 +7,7 @@
 //   ENCRYPT_ONLY      (opcional)    si existe, no escribe los ficheros en claro
 //   PREV_URL          (opcional)    URL de la web publicada; reutiliza lo que no ha cambiado
 //   NOTION_WEEKS_DB   (opcional)    ID de la base «Semanas»
-//   NOTION_PERLAS_DB  (opcional)    ID de la base «Perlas de la Biblia»
+//   NOTION_PERLAS_DB  (opcional)    ID de la base «Puntos sobresalientes»
 import { writeFile, mkdir } from "node:fs/promises";
 import { randomBytes, pbkdf2Sync, createCipheriv, createDecipheriv } from "node:crypto";
 import { renderBlocks } from "./render.mjs";
@@ -198,14 +198,14 @@ async function loadWeeks() {
   return weeks.filter(Boolean).sort((a, b) => (a.start || a.id).localeCompare(b.start || b.id));
 }
 
-// ---------- Perlas de la Biblia ----------
+// ---------- Puntos sobresalientes ----------
 async function loadPerlas() {
   let rows;
   try {
     rows = await queryAll(PERLAS_DB);
   } catch (e) {
     console.warn(
-      "AVISO: no se pudo leer «Perlas de la Biblia». ¿Está compartida la página «Estudio personal» con la integración?\n  " +
+      "AVISO: no se pudo leer «Puntos sobresalientes». ¿Está conectada con la integración (··· → Conexiones)?\n  " +
         e.message.slice(0, 300)
     );
     return null;

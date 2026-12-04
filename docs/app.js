@@ -199,7 +199,7 @@
     const main = $("content");
     main.innerHTML = "";
     if (perlas === null) { main.append(el("div", "empty", "Cargando perlas…")); return; }
-    if (!perlas.length) { main.append(el("div", "empty", "No hay perlas sincronizadas. Comprueba que la página «Estudio personal» está compartida con la integración de Notion.")); return; }
+    if (!perlas.length) { main.append(el("div", "empty", "No hay perlas sincronizadas. Comprueba que la tabla «Puntos sobresalientes» está conectada con la integración de Notion.")); return; }
     const book = $("libro").value;
     const terms = norm($("pfilter").value).split(/\s+/).filter(Boolean);
     const list = perlas.filter((p) => p.book === book && terms.every((t) => p._n.includes(t)));
