@@ -1,7 +1,11 @@
 # Mi semana · Notion en el iPhone
 
 Web instalable (PWA) que muestra, semana a semana, el contenido de la base **Semanas** de Notion.
-Abre en la semana actual; se cambia de semana deslizando a izquierda/derecha o con ‹ ›, el selector y «Hoy».
+Tiene tres pestañas:
+
+- **Semana**: el contenido de la semana actual; se cambia deslizando a izquierda/derecha o con ‹ ›, el selector y «Hoy».
+- **Perlas**: la base «Perlas de la Biblia» (Estudio personal), por libro y capítulo, con filtro.
+- **Buscar**: busca en todas las semanas y todas las perlas a la vez (palabras, temas o citas; no hace falta poner tildes).
 
 ## Cómo funciona (todo gratis)
 
@@ -13,7 +17,7 @@ Abre en la semana actual; se cambia de semana deslizando a izquierda/derecha o c
 ## Puesta en marcha
 
 1. Integración en <https://www.notion.so/profile/integrations> (interna) → copia el token.
-2. En Notion, «Vista por semana» → `···` → *Conexiones* → añade la integración.
+2. En Notion, comparte con la integración (`···` → *Conexiones*): la base «Semanas», «R. Entre semana», «R. Fin de semana» y «Estudio personal».
 3. Crea un repo **público** en GitHub y sube esta carpeta:
    ```bash
    git init -b main && git add . && git commit -m "Primera versión"
