@@ -24,7 +24,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+      - id: pages
+        uses: actions/configure-pages@v5
       - name: Descargar Notion y cifrar
         run: |
           rm -f docs/data/weeks.json docs/data/weeks.js
@@ -34,7 +36,7 @@ jobs:
           SITE_PASSPHRASE: ${{ secrets.SITE_PASSPHRASE }}
           NOTION_WEEKS_DB: ${{ vars.NOTION_WEEKS_DB }}
           ENCRYPT_ONLY: "1"
-      - uses: actions/configure-pages@v5
+          PREV_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
